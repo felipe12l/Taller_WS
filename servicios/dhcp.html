@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalación de DHCP - Windows Server 2012</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <h1>Instalación y Configuración de DHCP</h1>
+    
+    <div class="paso">
+        <h2>Paso 1: Requisitos Previos</h2>
+        <ul>
+            <li>Windows Server 2012 instalado y actualizado</li>
+            <li>IP estática configurada</li>
+            <li>Permisos de administrador</li>
+        </ul>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 2: Instalación del Rol DHCP</h2>
+        <ol>
+            <li>Abrir el Administrador del Servidor</li>
+            <li>Seleccionar "Agregar roles y características"</li>
+            <li>Seleccionar "Servidor DHCP"</li>
+            <li>Completar el asistente de instalación</li>
+        </ol>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 3: Configuración del Servidor DHCP</h2>
+        <ol>
+            <li>Abrir la herramienta de administración DHCP</li>
+            <li>Crear un nuevo ámbito:
+                <ul>
+                    <li>Definir rango de direcciones IP</li>
+                    <li>Configurar máscara de subred</li>
+                    <li>Establecer tiempo de concesión</li>
+                    <li>Configurar puerta de enlace predeterminada</li>
+                    <li>Configurar servidores DNS</li>
+                </ul>
+            </li>
+            <li>Activar el ámbito</li>
+            <li>Autorizar el servidor DHCP en Active Directory (si aplica)</li>
+        </ol>
+    </div>
+
+    <div class="nota">
+        <p><strong>Nota:</strong> Asegúrate de que no haya otros servidores DHCP en la misma red antes de activar el servicio.</p>
+    </div>
+
+    <a href="../index.html" class="volver">Volver a la página principal</a>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalación de DNS - Windows Server 2012</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <h1>Instalación y Configuración de DNS</h1>
+    
+    <div class="paso">
+        <h2>Paso 1: Requisitos Previos</h2>
+        <ul>
+            <li>Windows Server 2012 instalado y actualizado</li>
+            <li>IP estática configurada</li>
+            <li>Permisos de administrador</li>
+        </ul>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 2: Instalación del Rol DNS</h2>
+        <ol>
+            <li>Abrir el Administrador del Servidor</li>
+            <li>Seleccionar "Agregar roles y características"</li>
+            <li>Seleccionar "Servidor DNS"</li>
+            <li>Completar el asistente de instalación</li>
+        </ol>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 3: Configuración del Servidor DNS</h2>
+        <ol>
+            <li>Abrir la consola de administración DNS</li>
+            <li>Crear una nueva zona:
+                <ul>
+                    <li>Zona de búsqueda directa</li>
+                    <li>Zona de búsqueda inversa</li>
+                    <li>Configurar tipo de zona (principal/secundaria)</li>
+                    <li>Establecer nombre de dominio</li>
+                </ul>
+            </li>
+            <li>Configurar reenviadores DNS</li>
+            <li>Crear registros DNS necesarios</li>
+        </ol>
+    </div>
+
+    <div class="nota">
+        <p><strong>Nota:</strong> Si tienes Active Directory, el DNS se configurará automáticamente con los registros necesarios.</p>
+    </div>
+
+    <a href="../index.html" class="volver">Volver a la página principal</a>
+</body>
+</html>

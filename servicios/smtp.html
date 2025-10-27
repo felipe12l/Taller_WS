@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalación de SMTP - Windows Server 2012</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <h1>Instalación y Configuración de SMTP</h1>
+    
+    <div class="paso">
+        <h2>Paso 1: Requisitos Previos</h2>
+        <ul>
+            <li>Windows Server 2012 instalado y actualizado</li>
+            <li>IP estática configurada</li>
+            <li>DNS configurado correctamente</li>
+            <li>Permisos de administrador</li>
+        </ul>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 2: Instalación del Rol SMTP</h2>
+        <ol>
+            <li>Abrir el Administrador del Servidor</li>
+            <li>Seleccionar "Agregar roles y características"</li>
+            <li>En características, seleccionar "Servidor SMTP"</li>
+            <li>Completar el asistente de instalación</li>
+        </ol>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 3: Configuración del Servidor SMTP</h2>
+        <ol>
+            <li>Abrir el Administrador de Internet Information Services 6.0</li>
+            <li>Configurar el servidor virtual SMTP:
+                <ul>
+                    <li>Establecer límites de conexión</li>
+                    <li>Configurar autenticación</li>
+                    <li>Establecer restricciones de relay</li>
+                    <li>Configurar dominios de entrega</li>
+                </ul>
+            </li>
+            <li>Configurar registros DNS MX si es necesario</li>
+            <li>Establecer directivas de seguridad</li>
+        </ol>
+    </div>
+
+    <div class="nota">
+        <p><strong>Nota:</strong> Asegúrate de configurar correctamente las políticas de spam y seguridad.</p>
+    </div>
+
+    <a href="../index.html" class="volver">Volver a la página principal</a>
+</body>
+</html>

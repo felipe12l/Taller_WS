@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalación de FTP - Windows Server 2012</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <h1>Instalación y Configuración de FTP</h1>
+    
+    <div class="paso">
+        <h2>Paso 1: Requisitos Previos</h2>
+        <ul>
+            <li>Windows Server 2012 instalado y actualizado</li>
+            <li>IP estática configurada</li>
+            <li>IIS instalado</li>
+            <li>Permisos de administrador</li>
+        </ul>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 2: Instalación del Rol FTP</h2>
+        <ol>
+            <li>Abrir el Administrador del Servidor</li>
+            <li>Seleccionar "Agregar roles y características"</li>
+            <li>En Servicios de rol de IIS, seleccionar "Servidor FTP"</li>
+            <li>Completar el asistente de instalación</li>
+        </ol>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 3: Configuración del Servidor FTP</h2>
+        <ol>
+            <li>Abrir el Administrador de IIS</li>
+            <li>Crear un nuevo sitio FTP:
+                <ul>
+                    <li>Especificar nombre del sitio</li>
+                    <li>Configurar ruta física</li>
+                    <li>Establecer dirección IP y puerto</li>
+                    <li>Configurar SSL si es necesario</li>
+                </ul>
+            </li>
+            <li>Configurar autenticación:
+                <ul>
+                    <li>Anónima y/o básica</li>
+                    <li>Permisos de acceso</li>
+                </ul>
+            </li>
+            <li>Establecer permisos de directorios</li>
+            <li>Configurar reglas de firewall si es necesario</li>
+        </ol>
+    </div>
+
+    <div class="nota">
+        <p><strong>Nota:</strong> Se recomienda usar SSL para conexiones seguras y limitar el acceso anónimo.</p>
+    </div>
+
+    <a href="../index.html" class="volver">Volver a la página principal</a>
+</body>
+</html>

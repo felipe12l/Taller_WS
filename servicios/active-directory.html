@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalación de Active Directory - Windows Server 2012</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <h1>Instalación y Configuración de Active Directory</h1>
+    
+    <div class="paso">
+        <h2>Paso 1: Requisitos Previos</h2>
+        <ul>
+            <li>Windows Server 2012 instalado y actualizado</li>
+            <li>IP estática configurada</li>
+            <li>Nombre del servidor configurado</li>
+            <li>Acceso de administrador</li>
+        </ul>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 2: Instalación del Rol</h2>
+        <ol>
+            <li>Abrir el Administrador del Servidor</li>
+            <li>Seleccionar "Agregar roles y características"</li>
+            <li>Seleccionar "Servicios de dominio de Active Directory"</li>
+            <li>Aceptar la instalación de características adicionales</li>
+            <li>Completar el asistente de instalación</li>
+        </ol>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 3: Promoción a Controlador de Dominio</h2>
+        <ol>
+            <li>Hacer clic en la notificación de configuración posterior</li>
+            <li>Seleccionar "Promover este servidor a controlador de dominio"</li>
+            <li>Elegir "Agregar un nuevo bosque"</li>
+            <li>Especificar el nombre del dominio raíz</li>
+            <li>Configurar las opciones del controlador de dominio</li>
+            <li>Establecer la contraseña de restauración de DSRM</li>
+            <li>Verificar las rutas de NetBIOS</li>
+            <li>Revisar las rutas de la base de datos, logs y SYSVOL</li>
+            <li>Revisar las opciones y ejecutar la instalación</li>
+        </ol>
+    </div>
+
+    <div class="nota">
+        <p><strong>Nota:</strong> El servidor se reiniciará automáticamente al finalizar la instalación.</p>
+    </div>
+
+    <!-- Sección de capturas relacionadas con la instalación -->
+    <div class="imagenes">
+        <h2>Capturas del proceso</h2>
+        <figure>
+            <img src="images/AD_paso1.png" alt="Server Manager - Dashboard">
+            <figcaption>Server Manager — Dashboard (Agregar roles y características)</figcaption>
+        </figure>
+
+        <figure>
+            <img src="images/AD_paso2.png" alt="Add Roles and Features - Before you begin">
+            <figcaption>Asistente "Add Roles and Features" — Before you begin</figcaption>
+        </figure>
+
+        <figure>
+            <img src="images/AD_paso3.png" alt="Select server roles - Active Directory Domain Services selected">
+            <figcaption>Selección de roles — Active Directory Domain Services marcado</figcaption>
+        </figure>
+        <figure>
+            <img src="images/AD_paso4.png" alt="Select server roles - Active Directory Domain Services selected">
+            <figcaption>Selección de AD  para config — Active Directory Domain Services marcado</figcaption>
+        </figure>
+        <figure>
+            <img src="images/AD_paso5.png" alt="Promote this server to a domain controller">
+            <figcaption>Pagina del AD</figcaption>
+        </figure>
+    </div>
+
+    <a href="../index.html" class="volver">Volver a la página principal</a>
+</body>
+</html>

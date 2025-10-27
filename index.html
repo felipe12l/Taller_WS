@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows Server 2012 - Guía de Instalación y Servicios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Windows Server 2012 - Guía de Instalación y Servicios</h1>
+
+    <div class="requisitos">
+        <h2>Requisitos del Sistema Host</h2>
+        <ul>
+            <li>Procesador con soporte para virtualización (Intel VT-x o AMD-V)</li>
+            <li>Mínimo 8GB de RAM (recomendado)</li>
+            <li>Espacio suficiente en disco para la máquina virtual (mínimo 50GB)</li>
+            <li>Software de virtualización (VirtualBox, VMware, Hyper-V)</li>
+        </ul>
+    </div>
+
+    <div class="paso">
+        <h2>Servicios Disponibles</h2>
+        <div class="grid-servicios">
+            <div class="servicio-card">
+                <h3>Active Directory</h3>
+                <p>Servicio de directorio para gestionar usuarios, equipos y recursos de red.</p>
+                <a href="servicios/active-directory.html" class="btn-servicio">Ver guía de instalación</a>
+            </div>
+
+            <div class="servicio-card">
+                <h3>DHCP</h3>
+                <p>Asignación automática de direcciones IP y configuración de red.</p>
+                <a href="servicios/dhcp.html" class="btn-servicio">Ver guía de instalación</a>
+            </div>
+
+            <div class="servicio-card">
+                <h3>DNS</h3>
+                <p>Sistema de nombres de dominio para resolución de nombres en la red.</p>
+                <a href="servicios/dns.html" class="btn-servicio">Ver guía de instalación</a>
+            </div>
+
+            <div class="servicio-card">
+                <h3>SMTP</h3>
+                <p>Servidor de correo para el envío y recepción de mensajes de correo electrónico.</p>
+                <a href="servicios/smtp.html" class="btn-servicio">Ver guía de instalación</a>
+            </div>
+
+            <div class="servicio-card">
+                <h3>FTP</h3>
+                <p>Servidor de transferencia de archivos para compartir y gestionar archivos.</p>
+                <a href="servicios/ftp.html" class="btn-servicio">Ver guía de instalación</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="nota">
+        <h3>Nota Importante:</h3>
+        <p>Antes de instalar cualquier servicio, asegúrate de:</p>
+        <ul>
+            <li>Tener Windows Server 2012 correctamente instalado y actualizado</li>
+            <li>Contar con los permisos de administrador necesarios</li>
+            <li>Tener una configuración de red adecuada</li>
+            <li>Haber realizado una copia de seguridad si es necesario</li>
+        </ul>
+    </div>
+    
+    <!-- Apartado del creador -->
+    <div class="creador-card">
+        <img src="servicios/images/creador.jpg" alt="Foto del creador" class="creador-img">
+        <div class="creador-info">
+            <h3>Felipe Luna</h3>
+            <p>Autor y creador de esta guía.</p>
+            <p class="social-links">
+                <a href="https://www.linkedin.com/in/felipe" target="_blank" rel="noopener" class="btn-servicio">LinkedIn</a>
+                <a href="https://github.com/felipe" target="_blank" rel="noopener" class="btn-servicio">GitHub</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
