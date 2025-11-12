@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Debian 13 (Bookworm) - Instalación y configuración</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+      /* Pequeño ajuste local para separar el enlace superior */
+      .volver-top { display: inline-block; margin: 12px 0; }
+      pre code { white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="btn-servicio volver-top">← Volver al índice</a>
+    <h1>Tutorial: Debian 13 (Bookworm) - Instalación y configuración básica</h1>
+
+    <div class="paso">
+        <h2>Requisitos del sistema</h2>
+        <ul>
+            <li>Procesador x86_64 (amd64) o ARM compatible</li>
+            <li>Mínimo 2GB de RAM (recomendado 4GB para servidor ligero)</li>
+            <li>Al menos 10GB de espacio en disco (recomendado 20GB+)</li>
+            <li>Imagen ISO de Debian 13 (bookworm) descargada desde <a href="https://www.debian.org/" target="_blank" rel="noopener">debian.org</a></li>
+            <li>Conexión a Internet para actualizaciones y paquetes</li>
+        </ul>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 1: Preparar la instalación</h2>
+        <ol>
+            <li>Descarga la ISO oficial de Debian 13.</li>
+            <li>Crea un medio de instalación (USB) — ejemplo con <code>dd</code> en Linux:
+                <pre><code>sudo dd if=debian-13.iso of=/dev/sdX bs=4M status=progress && sync</code></pre>
+            </li>
+            <li>Arranca la máquina desde el medio y selecciona "Install" o "Graphical install".</li>
+        </ol>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 2: Pasos durante el instalador</h2>
+        <ol>
+            <li>Selecciona idioma, zona horaria y distribución del teclado.</li>
+            <li>Configura la red (DHCP o IP estática).</li>
+            <li>Define el nombre del host y, si aplica, el dominio.</li>
+            <li>Crea una cuenta de usuario y asigna contraseña de administrador (root o sudo).</li>
+            <li>Particionado: puedes usar particionado guiado (entero disco) o manual si necesitas LVM/RAID.</li>
+            <li>Selecciona el mirror de Debian para descargar paquetes durante la instalación.</li>
+            <li>Instala el cargador de arranque (GRUB) en el disco principal.</li>
+        </ol>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 3: Primer arranque y tareas post-instalación</h2>
+        <ol>
+            <li>Actualizar la lista de paquetes y el sistema:
+                <pre><code>sudo apt update
+sudo apt upgrade -y</code></pre>
+            </li>
+            <li>Instalar paquetes recomendados (ejemplo: OpenSSH, curl, vim):
+                <pre><code>sudo apt install -y openssh-server curl vim</code></pre>
+            </li>
+            <li>Habilitar y verificar SSH:
+                <pre><code>sudo systemctl enable --now ssh
+sudo systemctl status ssh</code></pre>
+            </li>
+            <li>Configurar zona horaria si es necesario:
+                <pre><code>sudo timedatectl set-timezone America/Santiago</code></pre>
+            </li>
+        </ol>
+    </div>
+
+    <div class="paso">
+        <h2>Paso 4: Seguridad básica</h2>
+        <ul>
+            <li>Crear usuario con privilegios sudo (si no se creó durante la instalación):
+                <pre><code>sudo adduser felipe
+sudo usermod -aG sudo felipe</code></pre>
+            </li>
+            <li>Configurar UFW (firewall sencillo):
+                <pre><code>sudo apt install -y ufw
+sudo ufw allow OpenSSH
+sudo ufw enable
+sudo ufw status</code></pre>
+            </li>
+            <li>Deshabilitar login de root por SSH (editar <code>/etc/ssh/sshd_config</code>):
+                <pre><code>PermitRootLogin no
+# luego reiniciar SSH
+sudo systemctl restart ssh</code></pre>
+            </li>
+            <li>Instalar actualizaciones automáticas (opcional):
+                <pre><code>sudo apt install -y unattended-upgrades
+sudo dpkg-reconfigure --priority=low unattended-upgrades</code></pre>
+            </li>
+        </ul>
+    </div>
+
+    <div class="paso">
+        <h2>Apartados: Instalación y configuración rápida de servicios en Debian 13</h2>
+
+        <h3 id="ftp">FTP (vsftpd)</h3>
+        <p>Instalar y configurar un servidor FTP seguro básico con <code>vsftpd</code>:</p>
+        <pre><code>sudo apt update
+sudo apt install -y vsftpd
+# Hacer copia del archivo de configuración
+sudo cp /etc/vsftpd.conf /etc/vsftpd.conf.bak
+# Recomendaciones básicas: permitir usuarios locales y chroot
+sudo sed -i 's/#write_enable=YES/write_enable=YES/' /etc/vsftpd.conf
+sudo sed -i 's/#chroot_local_user=YES/chroot_local_user=YES/' /etc/vsftpd.conf
+sudo systemctl enable --now vsftpd
+sudo systemctl status vsftpd</code></pre>
+        <p>Para producción usa TLS y restringe usuarios. Revisa <code>/etc/vsftpd.conf</code> y genera certificados TLS si es necesario.</p>
+
+        <h3 id="dns">DNS (BIND9)</h3>
+        <p>Instalación y arranque rápido de BIND9 (servidor DNS):</p>
+        <pre><code>sudo apt update
+sudo apt install -y bind9 bind9utils
+sudo systemctl enable --now bind9
+sudo systemctl status bind9</code></pre>
+        <p>Configura zonas en <code>/etc/bind/named.conf.local</code> y crea archivos de zona en <code>/etc/bind/</code>. Usa <code>dig</code> para probar:</p>
+        <pre><code>dig @localhost ejemplo.com A</code></pre>
+
+        <h3 id="dhcp">DHCP (isc-dhcp-server)</h3>
+        <p>Instalar y configurar un servidor DHCP (ejemplo básico):</p>
+        <pre><code>sudo apt update
+sudo apt install -y isc-dhcp-server
+# Edita /etc/dhcp/dhcpd.conf para definir un ámbito (subnet/range)
+sudo systemctl enable --now isc-dhcp-server
+sudo systemctl status isc-dhcp-server</code></pre>
+        <p>Ejemplo mínimo de un bloque en <code>/etc/dhcp/dhcpd.conf</code>:</p>
+        <pre><code>subnet 192.168.1.0 netmask 255.255.255.0 {
+  range 192.168.1.100 192.168.1.200;
+  option routers 192.168.1.1;
+  option domain-name-servers 8.8.8.8, 8.8.4.4;
+}</code></pre>
+
+        <h3 id="http">HTTP (Apache)</h3>
+        <p>Instalar Apache y desplegar una página simple:</p>
+        <pre><code>sudo apt update
+sudo apt install -y apache2
+sudo systemctl enable --now apache2
+# Colocar archivos en /var/www/html/ y probar en el navegador http://IP_DEL_SERVIDOR/
+</code></pre>
+        <p>Para sitios múltiples crea archivos de VirtualHost en <code>/etc/apache2/sites-available/</code> y habilítalos con <code>a2ensite</code>.</p>
+
+        <h3 id="smtp">SMTP (Postfix)</h3>
+        <p>Instalar un servidor SMTP simple con Postfix (modo Internet Site):</p>
+        <pre><code>sudo apt update
+sudo apt install -y postfix
+# Durante la instalación seleccionar "Internet Site" y configurar el nombre de correo (mailname)
+sudo systemctl enable --now postfix
+sudo systemctl status postfix
+# Enviar un correo de prueba (instala mailutils si hace falta)
+sudo apt install -y mailutils
+echo "Prueba" | mail -s "Prueba Postfix" usuario@dominio.com</code></pre>
+        <p>Para producción revisa la configuración de autenticación (SASL), TLS y restricciones anti-spam.</p>
+    </div>
+
+    <div class="nota">
+        <h3>Notas finales</h3>
+        <ul>
+            <li>Lee la documentación oficial de Debian para configuraciones avanzadas: <a href="https://www.debian.org/doc/" target="_blank" rel="noopener">https://www.debian.org/doc/</a></li>
+            <li>Haz copias de seguridad antes de aplicar cambios importantes en producción.</li>
+        </ul>
+    </div>
+
+    <a href="../index.html" class="btn-servicio volver">← Volver al índice</a>
+</body>
+</html>
